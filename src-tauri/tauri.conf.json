@@ -53,7 +53,7 @@
         "https://offlinebridge-updater.vercel.app/api/updater"
       ],
       "dialog": false,
-      "pubkey": "REPLACE_WITH_YOUR_GENERATED_PUBLIC_KEY"
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEQ2NUQwODQyMEQ3RTU5RjkKUldUNVdYNE5RZ2hkMWdKSlF0VDNKZ2VFSDJKMkN5WFBlL0FIbFlORDFMdGNiVHl1d1lWbFh4Qk0K"
     }
   }
 }
