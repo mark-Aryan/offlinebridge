@@ -1,31 +1,26 @@
 use if_addrs::{get_if_addrs, IfAddr};
 
-/// Substrings that identify virtual/tunnel adapters we never want to bind
-/// to or advertise — Hyper-V switches, VPN clients, container bridges, etc.
-/// Extend this list if a specific OEM/vendor NIC leaks through on your
-/// target hardware.
-const VIRTUAL_ADAPTER_HINTS: &[&str] = &[
-    "vEthernet",
-    "VirtualBox",
-    "VMware",
-    "Loopback",
-    "Hyper-V",
-    "Docker",
-    "TAP",
-    "Tailscale",
-    "ZeroTier",
-    "Bluetooth",
-];
-
-/// Returns the best-guess LAN/hotspot IPv4 address for this machine.
-///
-/// Strategy: enumerate all interfaces, drop loopback + link-local +
-/// anything matching a known virtual-adapter name, and return the first
-/// remaining IPv4. On a typical Windows laptop hosting a Mobile Hotspot,
-/// this resolves to the hotspot's gateway address (commonly in the
-/// 192.168.137.0/24 range).
+/// Returns the LAN IPv4 address of whichever network adapter Windows is
+/// actively using as its default route — this is always the real,
+/// currently-connected network (regular Wi-Fi, mobile hotspot as host,
+/// or connected-to-someone-else's-hotspot), regardless of what the
+/// adapter happens to be named. This avoids accidentally picking a
+/// virtual adapter (VirtualBox, Hyper-V, VPN, etc.) that has no real
+/// network behind it.
 pub fn get_local_ipv4() -> Option<String> {
+    if let Ok(default_iface) = default_net::get_default_interface() {
+        if let Some(v4) = default_iface.ipv4.first() {
+            return Some(v4.addr.to_string());
+        }
+    }
+
+    // Fallback for the rare case no default route is found: same
+    // name-based filtering as before, just as a safety net.
     let interfaces = get_if_addrs().ok()?;
+    const VIRTUAL_ADAPTER_HINTS: &[&str] = &[
+        "vEthernet", "VirtualBox", "VMware", "Loopback", "Hyper-V",
+        "Docker", "TAP", "Tailscale", "ZeroTier", "Bluetooth",
+    ];
 
     interfaces
         .into_iter()
