@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/updater.ts": {
+      "runtime": "edge"
+    }
+  }
+}

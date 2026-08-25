@@ -1,0 +1,29 @@
+node_modules
+dist
+dist-ssr
+*.local
+
+# Tauri
+src-tauri/target
+src-tauri/gen
+
+# Rust
+Cargo.lock
+**/*.rs.bk
+
+# Signing keys - NEVER commit these
+*.key
+tauri_key.pem
+*.pem
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel

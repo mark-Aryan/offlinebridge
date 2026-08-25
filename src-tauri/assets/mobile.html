@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>OfflineBridge</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #0c1117;
+    color: #eee9df;
+    padding: 24px 18px 48px;
+  }
+  h1 { font-size: 1.3rem; margin: 0 0 4px; }
+  p.sub { color: #8b93a1; margin: 0 0 24px; font-size: 0.9rem; }
+  .dropzone {
+    border: 2px dashed #3a4250;
+    border-radius: 14px;
+    padding: 32px 16px;
+    text-align: center;
+    margin-bottom: 28px;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .dropzone.drag { border-color: #e8a33a; background: #1a1510; }
+  .dropzone button {
+    background: #e8a33a;
+    color: #0c1117;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 1rem;
+    margin-top: 12px;
+  }
+  #fileInput { display: none; }
+  .progress-item { margin-bottom: 10px; font-size: 0.85rem; }
+  .bar { height: 6px; border-radius: 3px; background: #232a34; overflow: hidden; margin-top: 4px; }
+  .bar-fill { height: 100%; background: #2dd4a7; width: 0%; transition: width 0.15s linear; }
+  h2 { font-size: 1rem; color: #8b93a1; margin: 0 0 12px; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 4px;
+    border-bottom: 1px solid #1c222b;
+    font-size: 0.9rem;
+  }
+  li span.size { color: #8b93a1; font-variant-numeric: tabular-nums; }
+  a.dl { color: #e8a33a; text-decoration: none; font-weight: 600; }
+  .empty { color: #565e6c; font-style: italic; padding: 12px 4px; }
+</style>
+</head>
+<body>
+  <h1>OfflineBridge</h1>
+  <p class="sub">Connected over local Wi-Fi — nothing leaves this network.</p>
+
+  <div class="dropzone" id="dropzone">
+    <div>Drop files here, or</div>
+    <button onclick="document.getElementById('fileInput').click()">Choose files</button>
+    <input type="file" id="fileInput" multiple />
+  </div>
+  <div id="progressList"></div>
+
+  <h2>Files on your PC</h2>
+  <ul id="fileList"><li class="empty">Loading…</li></ul>
+
+  <script>
+    const dropzone = document.getElementById('dropzone');
+    const fileInput = document.getElementById('fileInput');
+    const progressList = document.getElementById('progressList');
+    const fileList = document.getElementById('fileList');
+
+    ['dragenter', 'dragover'].forEach(evt =>
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.add('drag'); })
+    );
+    ['dragleave', 'drop'].forEach(evt =>
+      dropzone.addEventListener(evt, e => { e.preventDefault(); dropzone.classList.remove('drag'); })
+    );
+    dropzone.addEventListener('drop', e => uploadFiles(e.dataTransfer.files));
+    fileInput.addEventListener('change', e => uploadFiles(e.target.files));
+
+    function uploadFiles(files) {
+      [...files].forEach(uploadOne);
+    }
+
+    function uploadOne(file) {
+      const id = 'p' + Math.random().toString(36).slice(2);
+      const row = document.createElement('div');
+      row.className = 'progress-item';
+      row.innerHTML = `<div>${file.name}</div><div class="bar"><div class="bar-fill" id="${id}"></div></div>`;
+      progressList.appendChild(row);
+
+      const form = new FormData();
+      form.append('file', file, file.name);
+
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', '/upload');
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          document.getElementById(id).style.width = Math.round((e.loaded / e.total) * 100) + '%';
+        }
+      };
+      xhr.onload = () => {
+        if (xhr.status === 200) {
+          document.getElementById(id).style.background = '#2dd4a7';
+          setTimeout(() => row.remove(), 1500);
+        } else {
+          row.innerHTML += '<div style="color:#e05d5d">Failed — try again</div>';
+        }
+      };
+      xhr.onerror = () => { row.innerHTML += '<div style="color:#e05d5d">Network error</div>'; };
+      xhr.send(form);
+    }
+
+    async function loadFiles() {
+      try {
+        const res = await fetch('/files');
+        const files = await res.json();
+        if (!files.length) {
+          fileList.innerHTML = '<li class="empty">No files shared from PC yet</li>';
+          return;
+        }
+        fileList.innerHTML = files.map(f => `
+          <li>
+            <span>${f.name}</span>
+            <span class="size">${formatBytes(f.size)} &nbsp;
+              <a class="dl" href="/download?file=${encodeURIComponent(f.name)}">Download</a>
+            </span>
+          </li>`).join('');
+      } catch {
+        fileList.innerHTML = '<li class="empty">Could not reach PC</li>';
+      }
+    }
+
+    function formatBytes(b) {
+      if (b < 1024) return b + ' B';
+      const u = ['KB','MB','GB']; let v = b, i = -1;
+      do { v /= 1024; i++; } while (v >= 1024 && i < u.length - 1);
+      return v.toFixed(1) + ' ' + u[i];
+    }
+
+    loadFiles();
+    setInterval(loadFiles, 4000);
+  </script>
+</body>
+</html>

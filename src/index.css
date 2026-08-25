@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 32% 7%;
+    --foreground: 40 20% 93%;
+    --card: 210 26% 10%;
+    --card-foreground: 40 20% 93%;
+    --border: 210 16% 19%;
+    --muted: 210 16% 15%;
+    --muted-foreground: 210 10% 62%;
+    --accent: 32 88% 58%;
+    --accent-foreground: 210 32% 7%;
+    --success: 165 70% 45%;
+    --danger: 6 72% 58%;
+    --radius: 0.75rem;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  ::selection {
+    background: hsl(var(--accent) / 0.3);
+  }
+}
+
+@layer utilities {
+  .font-mono-data {
+    font-family: "Cascadia Code", ui-monospace, "SF Mono", monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Viewfinder-style corner brackets around the QR code — reinforces the
+     "camera scan" mental model instead of a generic bordered box. */
+  .scan-frame {
+    position: relative;
+  }
+  .scan-frame::before,
+  .scan-frame::after,
+  .scan-frame > .corner-tl,
+  .scan-frame > .corner-br {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    border-color: hsl(var(--accent));
+  }
+  .scan-frame::before {
+    top: -10px;
+    left: -10px;
+    border-top: 3px solid;
+    border-left: 3px solid;
+    border-top-left-radius: 6px;
+  }
+  .scan-frame::after {
+    bottom: -10px;
+    right: -10px;
+    border-bottom: 3px solid;
+    border-right: 3px solid;
+    border-bottom-right-radius: 6px;
+  }
+  .scan-frame > .corner-tl {
+    top: -10px;
+    right: -10px;
+    border-top: 3px solid;
+    border-right: 3px solid;
+    border-top-right-radius: 6px;
+  }
+  .scan-frame > .corner-br {
+    bottom: -10px;
+    left: -10px;
+    border-bottom: 3px solid;
+    border-left: 3px solid;
+    border-bottom-left-radius: 6px;
+  }
+}
