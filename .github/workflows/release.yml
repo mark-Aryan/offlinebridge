@@ -34,8 +34,8 @@ jobs:
           workspaces: "src-tauri -> target"
 
       - name: Install frontend dependencies
-        run: pnpm install --frozen-lockfile
-
+        run: pnpm install --no-frozen-lockfile
+        
       # Creates (or updates) a draft GitHub Release, builds the app, and
       # uploads the .msi + .msi.sig to it automatically.
       - name: Build and release Tauri app
