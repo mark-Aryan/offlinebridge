@@ -4,7 +4,6 @@
   "version": "1.0.0",
   "identifier": "com.codexploit.offlinebridge",
   "build": {
-    "publisher": "Aryan Kumar Upadhyay",
     "beforeDevCommand": "pnpm dev",
     "beforeBuildCommand": "pnpm build",
     "devUrl": "http://localhost:1420",
