@@ -6,7 +6,7 @@
 
   <Identity
     Name="Codexploit.OfflineBridge"
-    Publisher="2B4F0274-5D95-47BB-98AD-E986E9E80AA3"
+    Publisher="CN=2B4F0274-5D95-47BB-98AD-E986E9E80AA3"
     Version="1.0.0.0"
     ProcessorArchitecture="x64" />
 
