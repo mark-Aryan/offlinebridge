@@ -4,6 +4,7 @@
   "version": "2.0.0",
   "identifier": "com.offlinebridge.app",
   "build": {
+    "publisher": "Aryan",
     "beforeDevCommand": "pnpm dev",
     "beforeBuildCommand": "pnpm build",
     "devUrl": "http://localhost:1420",
