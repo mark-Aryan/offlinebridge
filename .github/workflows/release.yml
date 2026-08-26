@@ -57,17 +57,24 @@ jobs:
           Copy-Item "msix/AppxManifest.xml" "msix-staging/AppxManifest.xml"
           Copy-Item "msix/assets" "msix-staging/assets" -Recurse
 
-      - name: Package MSIX
+      - name: Fetch makeappx via NuGet (Windows SDK BuildTools)
         shell: pwsh
         run: |
-          $makeappx = Get-ChildItem "C:/Program Files (x86)/Windows Kits/10/bin" -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
+          nuget install Microsoft.Windows.SDK.BuildTools -OutputDirectory sdk-tools -ExcludeVersion -NonInteractive
+          $makeappx = Get-ChildItem "sdk-tools/Microsoft.Windows.SDK.BuildTools" -Recurse -Filter "makeappx.exe" |
             Where-Object { $_.FullName -match '\\x64\\' } |
             Select-Object -First 1 -ExpandProperty FullName
           if (-not $makeappx) {
-            throw "makeappx.exe not found under Windows Kits 10 bin — Windows SDK may be missing on this runner image."
+            Get-ChildItem "sdk-tools/Microsoft.Windows.SDK.BuildTools" -Recurse -Filter "makeappx.exe"
+            throw "makeappx.exe not found in the NuGet package — see listing above."
           }
           Write-Host "Using makeappx at: $makeappx"
-          & $makeappx pack /d ./msix-staging /p ./OfflineBridge.msix /overwrite
+          echo "MAKEAPPX_PATH=$makeappx" >> $env:GITHUB_ENV
+
+      - name: Package MSIX
+        shell: pwsh
+        run: |
+          & "$env:MAKEAPPX_PATH" pack /d ./msix-staging /p ./OfflineBridge.msix /overwrite
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
