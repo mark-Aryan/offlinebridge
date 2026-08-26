@@ -60,9 +60,13 @@ jobs:
       - name: Package MSIX
         shell: pwsh
         run: |
-          $sdkBin = Get-ChildItem "C:/Program Files (x86)/Windows Kits/10/bin" -Directory |
-            Sort-Object Name -Descending | Select-Object -First 1
-          $makeappx = Join-Path $sdkBin.FullName "x64/makeappx.exe"
+          $makeappx = Get-ChildItem "C:/Program Files (x86)/Windows Kits/10/bin" -Recurse -Filter "makeappx.exe" -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match '\\x64\\' } |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $makeappx) {
+            throw "makeappx.exe not found under Windows Kits 10 bin — Windows SDK may be missing on this runner image."
+          }
+          Write-Host "Using makeappx at: $makeappx"
           & $makeappx pack /d ./msix-staging /p ./OfflineBridge.msix /overwrite
 
       - name: Upload build artifacts
