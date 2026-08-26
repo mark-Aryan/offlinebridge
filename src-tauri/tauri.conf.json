@@ -40,7 +40,7 @@
       },
       "webviewInstallMode": {
         "type": "offlineInstaller"
-      }
+      },
       "digestAlgorithm": "sha256",
       "timestampUrl": "http://timestamp.digicert.com",
       "nsis": {
