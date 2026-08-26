@@ -47,7 +47,7 @@
   },
   "plugins": {
     "updater": {
-      "active": true,
+      "active": false,
       "endpoints": [
         "https://offlinebridge-updater.vercel.app/api/updater"
       ],
