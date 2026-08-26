@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - OfflineBridge</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --text-color: #333333;
+            --container-bg: #ffffff;
+            --accent-color: #2563eb;
+            --accent-hover: #1d4ed8;
+            --border-color: #e2e8f0;
+            --text-muted: #64748b;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+        .header {
+            background-color: var(--accent-color);
+            color: white;
+            padding: 50px 20px 70px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+        .header p {
+            margin-top: 10px;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        .container {
+            max-width: 800px;
+            margin: -40px auto 50px;
+            background-color: var(--container-bg);
+            padding: 40px 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+        .metadata {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .badge {
+            background: #eff6ff;
+            color: var(--accent-color);
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        .fiduciary {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+        h2 {
+            color: #1e293b;
+            font-size: 1.5rem;
+            margin-top: 35px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        p, ul {
+            margin-bottom: 20px;
+            color: #475569;
+        }
+        ul {
+            padding-left: 20px;
+        }
+        li {
+            margin-bottom: 12px;
+        }
+        li strong {
+            color: #1e293b;
+        }
+        code {
+            background-color: #f1f5f9;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+            color: #e11d48;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        @media (max-width: 768px) {
+            .container {
+                margin: -30px 15px 30px;
+                padding: 30px 20px;
+            }
+            .header {
+                padding: 40px 20px 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>OfflineBridge</h1>
+        <p>Privacy Policy & Data Handling Notice</p>
+    </div>
+    
+    <div class="container">
+        <div class="metadata">
+            <span class="badge">Effective Date: August 26, 2026</span>
+            <span class="fiduciary"><strong>Data Fiduciary:</strong> Aryan Kumar Upadhyay (Codexploit)</span>
+        </div>
+
+        <p>This privacy notice outlines data handling for <strong>OfflineBridge</strong> in compliance with India’s Digital Personal Data Protection (DPDP) Act, 2023, and Microsoft Store policies. OfflineBridge is a zero-internet, local area network (LAN) file transfer utility.</p>
+        
+        <h2>1. Data Processing & Purpose (DPDP Act, 2023)</h2>
+        <p>By design, OfflineBridge does not collect, transmit, or store your personal files on any external servers.</p>
+        <ul>
+            <li><strong>Local File Access:</strong> The app accesses files strictly to facilitate peer-to-peer transfers between a Windows PC and an iPhone.</li>
+            <li><strong>Zero Cloud Transmission:</strong> Transfers happen entirely on the local network without the need for cloud services or internet routing.</li>
+            <li><strong>Update Pings:</strong> The app checks a Vercel-hosted endpoint (<code>api/updater.ts</code>) to verify software updates, which is the only outbound internet call. This transmits only basic request data (such as an IP address) for security and maintenance purposes.</li>
+        </ul>
+
+        <h2>2. Microsoft Store & Network Capabilities</h2>
+        <p>To function seamlessly, the Windows application requires specific restricted capabilities, which are declared in the <code>AppxManifest.xml</code>.</p>
+        <ul>
+            <li><strong>Network Permissions:</strong> The application requires <code>privateNetworkClientServer</code> and <code>internetClientServer</code> capabilities to bind an embedded Axum HTTP server to an available local port (<code>0.0.0.0:0</code>).</li>
+            <li><strong>Sandbox Security:</strong> This local connection is strictly utilized to generate a QR code and serve the internal web interface (<code>assets/mobile.html</code>) to the mobile device.</li>
+            <li><strong>Privacy Transparency:</strong> Even as an offline utility, we mandate this policy because the application interacts with local user files.</li>
+        </ul>
+
+        <h2>3. User Rights & Grievance Redressal</h2>
+        <p>Under the DPDP Act, 2023, you hold rights over your digital personal data. Because OfflineBridge processes files entirely locally, your data remains under your absolute physical control.</p>
+        <ul>
+            <li><strong>Data Control:</strong> We do not collect or transmit any file data, meaning you retain complete ownership and can erase files directly from your PC.</li>
+            <li><strong>Third-Party Disclosure:</strong> We declare zero third-party data brokering or telemetry sharing.</li>
+            <li><strong>Grievance Officer:</strong> For legal inquiries or Microsoft Store compliance verifications, contact Aryan Kumar Upadhyay at <em>[Insert Email Address Here]</em> under the Codexploit trademark.</li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 Codexploit. All rights reserved.
+    </div>
+</body>
+</html>
